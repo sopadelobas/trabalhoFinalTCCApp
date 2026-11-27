@@ -3,7 +3,12 @@ import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useMenu } from '../components/context/MenuContext';
+import { API_URL } from '../../api';
 
+fetch(`${API_URL}/api/usuarios`)
+  .then(res => res.json())
+  .then(dados => console.log(dados))
+  .catch(err => console.error(err));
 interface Meta {
   id: string;
   item: string;

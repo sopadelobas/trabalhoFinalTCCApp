@@ -10,7 +10,12 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useMenu } from '../components/context/MenuContext'; // Ajuste o caminho do MenuContext se necessário
+import { API_URL } from '../../api';
 
+fetch(`${API_URL}/api/usuarios`)
+  .then(res => res.json())
+  .then(dados => console.log(dados))
+  .catch(err => console.error(err));
 export default function HistoricoScreen() {
   const router = useRouter();
   const { openMenu } = useMenu();

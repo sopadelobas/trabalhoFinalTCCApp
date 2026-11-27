@@ -6,7 +6,12 @@ import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
 import AccountMenu from '@/components/AccountMenu';
+import { API_URL } from '../../api';
 
+fetch(`${API_URL}/api/usuarios`)
+  .then(res => res.json())
+  .then(dados => console.log(dados))
+  .catch(err => console.error(err));
 export default function CadastroPontoEncontroScreen() {
   const router = useRouter();
   const [menuVisible, setMenuVisible] = useState(false);

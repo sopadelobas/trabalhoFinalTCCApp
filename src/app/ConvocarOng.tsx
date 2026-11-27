@@ -16,7 +16,12 @@ import {
   MaterialCommunityIcons,
   Ionicons,
 } from '@expo/vector-icons';
+import { API_URL } from '../../api';
 
+fetch(`${API_URL}/api/usuarios`)
+  .then(res => res.json())
+  .then(dados => console.log(dados))
+  .catch(err => console.error(err));
 // Interface das ONGs
 interface Ong {
   id: string;

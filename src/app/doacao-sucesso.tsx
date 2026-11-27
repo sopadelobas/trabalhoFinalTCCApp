@@ -9,7 +9,12 @@ import {
   View,
 } from 'react-native';
 import { useMenu } from '../components/context/MenuContext';
+import { API_URL } from '../../api';
 
+fetch(`${API_URL}/api/usuarios`)
+  .then(res => res.json())
+  .then(dados => console.log(dados))
+  .catch(err => console.error(err));
 export default function DoacaoSucessoScreen() {
   const router = useRouter();
   const { openMenu } = useMenu();
