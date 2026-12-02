@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
@@ -20,6 +20,7 @@ export default function CadastroVoluntarioScreen() {
 
   // Estados do formulário
   const [nome, setNome] = useState('');
+  const [cpf, setCpf] = useState(''); // <-- Estado do CPF adicionado
   const [email, setEmail] = useState('');
   const [telefone, setTelefone] = useState('');
   const [dataNascimento, setDataNascimento] = useState('');
@@ -62,31 +63,66 @@ export default function CadastroVoluntarioScreen() {
     return idade >= 18;
   };
 
-  // Processo de submissão do cadastro
-  const handleCadastrar = () => {
-    if (!nome || !email || !telefone || !dataNascimento || !senha || !confirmarSenha) {
+  // Processo de submissão do cadastro integrado com o Back-end
+  const handleCadastrar = async () => {
+    if (!nome || !cpf || !email || !telefone || !senha || !confirmarSenha || !dataNascimento) {
       Alert.alert('Atenção', 'Por favor, preencha todos os campos obrigatórios!');
       return;
     }
 
     if (senha !== confirmarSenha) {
-      Alert.alert('Erro', 'As senhas não coincidem.');
+      Alert.alert('Erro', 'As senhas não coincidem!');
       return;
     }
 
-    // Trava para bloquear menor de 18 anos
     if (!validarMaioridade(dataNascimento)) {
-      Alert.alert(
-        'Cadastro Não Permitido',
-        'É necessário ter no mínimo 18 anos completos para se cadastrar como voluntário.'
-      );
+      Alert.alert('Atenção', 'Você deve ter pelo menos 18 anos para se cadastrar.');
       return;
     }
 
-    // Sucesso no cadastro
-    Alert.alert('Sucesso', 'Cadastro de voluntário realizado com sucesso!', [
-      { text: 'OK', onPress: () => router.push('/login') },
-    ]);
+    try {
+      let dataFormatada = dataNascimento;
+      if (dataNascimento.includes('/')) {
+        const partes = dataNascimento.split('/');
+        if (partes.length === 3) {
+          dataFormatada = `${partes[2]}-${partes[1]}-${partes[0]}`;
+        }
+      }
+
+      const dadosEnvio = {
+        nome,
+        cpf, // <-- CPF incluído no envio para o Back-end
+        email,
+        telefone,
+        dataNascimento: dataFormatada,
+        senha,
+      };
+
+      console.log("Enviando para a API:", `${API_URL}/api/usuarios`, dadosEnvio);
+
+      const response = await fetch(`${API_URL}/api/usuarios`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify(dadosEnvio),
+      });
+
+      const respostaTexto = await response.text();
+      console.log("Status HTTP:", response.status);
+      console.log("Resposta bruta do servidor:", respostaTexto);
+
+      if (response.ok) {
+        Alert.alert('Sucesso', 'Cadastro realizado com sucesso!');
+        router.push('/login');
+      } else {
+        Alert.alert('Erro no Servidor', `O servidor rejeitou (${response.status}): ${respostaTexto}`);
+      }
+    } catch (error: any) {
+      console.error("Erro capturado no catch:", error);
+      Alert.alert('Erro de Conexão', 'Não foi possível conectar ao back-end.');
+    }
   };
 
   return (
@@ -104,7 +140,6 @@ export default function CadastroVoluntarioScreen() {
 
         {/* Cabeçalho */}
         <View style={styles.headerContainer}>
-          
           <Text style={styles.headerTitle}>CADASTRO DE VOLUNTÁRIO</Text>
         </View>
 
@@ -123,6 +158,20 @@ export default function CadastroVoluntarioScreen() {
                 placeholderTextColor="#999"
                 value={nome}
                 onChangeText={setNome}
+              />
+            </View>
+
+            {/* CPF */}
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>CPF *</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="000.000.000-00"
+                placeholderTextColor="#999"
+                keyboardType="numeric"
+                maxLength={14}
+                value={cpf}
+                onChangeText={setCpf}
               />
             </View>
 
@@ -213,11 +262,16 @@ export default function CadastroVoluntarioScreen() {
               />
             </View>
 
-            {/* Botão de Concluir Cadastro */}
-            <TouchableOpacity style={styles.button}
-                        onPress={() => {router.push('/home-v')
-                          /* Lógica de Login */
-                        }}>
+            {/* Botão de Concluir Cadastro Oficial */}
+            <TouchableOpacity 
+              style={styles.button} 
+              onPress={(e) => {
+                if (Platform.OS === 'web' && e && 'preventDefault' in e) {
+                  e.preventDefault();
+                }
+                handleCadastrar();
+              }}
+            >
               <Text style={styles.btnSalvarText}>FINALIZAR CADASTRO</Text>
             </TouchableOpacity>
           </ScrollView>
@@ -315,14 +369,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     color: '#333',
-  },
-  btnSalvar: {
-    backgroundColor: '#169BBA',
-    borderRadius: 20,
-    width: '100%',
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: 10,
   },
   btnSalvarText: {
     color: '#FFF',

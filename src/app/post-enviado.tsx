@@ -4,8 +4,7 @@ import React, { useState } from 'react';
 import { SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-
-import AccountMenu from '@/components/AccountMenu';
+import AccountMenu from '../components/AccountMenu';
 import { API_URL } from '../../api';
 
 export default function PostEnviadoScreen() {

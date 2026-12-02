@@ -17,11 +17,22 @@ export default function LoginScreen() {
   const router = useRouter();
   const { setUserType } = useMenu();
 
-  const [usuarios, setUsuarios] = useState([]);
+  interface Usuario {
+  id: number;
+  nome: string;
+  email: string;
+  cpf: string;
+  telefone: string;
+  dataNascimento: string;
+}
+
+// E no estado:
+const [usuarios, setUsuarios] = useState<Usuario[]>([]);
+
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
 
-  // Função para buscar dados da API com o cabeçalho do ngrok
+  // Função para buscar dados da API
   async function carregarUsuarios() {
     try {
       const resposta = await fetch(`${API_URL}/api/usuarios`, {
@@ -49,8 +60,26 @@ export default function LoginScreen() {
       return;
     }
 
+    // Procura na lista o usuário que tem o mesmo e-mail
+    const usuarioEncontrado = usuarios.find(
+      (u: any) => u.email.toLowerCase() === email.toLowerCase()
+    );
+
+    if (!usuarioEncontrado) {
+      Alert.alert('Erro', 'E-mail não cadastrado ou não encontrado.');
+      return;
+    }
+
+    // Opcional: Se quiser validar a senha também (caso a API traga a senha)
+    // if (usuarioEncontrado.senha !== senha) { ... }
+
     setUserType('VOLUNTARIO');
-    router.push('/home-v');
+    
+    // Redireciona para a home enviando o nome do usuário por parâmetro (Expo Router)
+    router.push({
+      pathname: '/home-v',
+      params: { nome: usuarioEncontrado.nome},
+    });
   };
 
   // Função para Entrar como ONG

@@ -1,12 +1,10 @@
 // src/app/cadastro-ponto-encontro.tsx
 
-import React, { useState } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-
-import AccountMenu from '@/components/AccountMenu';
-import { API_URL } from '../../api';
+import { useState } from 'react';
+import { SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import AccountMenu from '../components/AccountMenu';
 
 export default function CadastroPontoEncontroScreen() {
   const router = useRouter();

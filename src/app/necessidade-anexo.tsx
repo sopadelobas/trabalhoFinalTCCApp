@@ -5,8 +5,7 @@ import { Alert, Image, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } 
 import { Feather, Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
-
-import AccountMenu from '@/components/AccountMenu';
+import AccountMenu from '../components/AccountMenu';
 import { API_URL } from '../../api';
 
 export default function NecessidadeAnexoScreen() {

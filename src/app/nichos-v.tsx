@@ -165,7 +165,7 @@ export default function NichosVoluntarioScreen() {
 
                 <TouchableOpacity
                   style={styles.btnVerOng}
-                  onPress={() => router.push('/pedidos-ong')}
+                  onPress={() => router.push('/pedidos')}
                 >
                   <Text style={styles.btnVerOngText}>PEDIDOS</Text>
                   <Ionicons name="arrow-forward" size={16} color="#FFF" />

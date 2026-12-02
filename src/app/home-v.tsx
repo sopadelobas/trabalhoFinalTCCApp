@@ -1,6 +1,8 @@
 // src/app/home-v.tsx
 
-import React, { useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import {
   SafeAreaView,
   ScrollView,
@@ -9,15 +11,15 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-
-import AccountMenu from '@/components/AccountMenu';
-import { API_URL } from '../../api';
+import AccountMenu from '../components/AccountMenu';
 
 export default function HomeScreen() {
   const router = useRouter();
   
+  // Captura os parâmetros enviados via rota no login (ex: nome do usuário)
+  const params = useLocalSearchParams();
+  const nomeUsuario = params.nome ? String(params.nome) : 'Visitante';
+
   // Estado para controlar a abertura/fechamento do AccountMenu
   const [menuVisible, setMenuVisible] = useState(false);
 
@@ -34,9 +36,9 @@ export default function HomeScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* Cabeçalho de Boas-Vindas */}
+      {/* Cabeçalho de Boas-Vindas Dinâmico */}
       <View style={styles.headerArea}>
-        <Text style={styles.greetingText}>Olá, Luiza</Text>
+        <Text style={styles.greetingText}>Olá, {nomeUsuario}</Text>
 
         {/* Botão Branco do Topo */}
         <TouchableOpacity

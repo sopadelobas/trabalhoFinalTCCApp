@@ -11,8 +11,7 @@ import {
 } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-
-import AccountMenu from '@/components/AccountMenu';
+import AccountMenu from '../components/AccountMenu';
 import { API_URL } from '../../api';
 
 interface DoacaoItem {

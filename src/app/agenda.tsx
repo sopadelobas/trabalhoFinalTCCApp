@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   SafeAreaView,
   ScrollView,
@@ -9,8 +9,8 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useMenu } from '../components/context/MenuContext';
 import { API_URL } from '../../api';
+import { useMenu } from '../components/context/MenuContext';
 
 
 interface EventoInscrito {
@@ -27,26 +27,18 @@ export default function AgendaVoluntarioScreen() {
   const router = useRouter();
   const { openMenu } = useMenu();
 
-  const [eventos] = useState<EventoInscrito[]>([
-    {
-      id: '1',
-      titulo: 'Arrecadação de Mantimentos',
-      ong: '@ONG_Unidos',
-      data: '15/10/2026',
-      horario: '09:00 - 13:00',
-      local: 'Praça Central, Tenda 02',
-      tipo: 'Ponto de Coleta',
-    },
-    {
-      id: '2',
-      titulo: 'Distribuição de Cestas Básicas',
-      ong: '@JUNTOS',
-      data: '22/10/2026',
-      horario: '14:00 - 17:30',
-      local: 'Sede da ONG Juntos',
-      tipo: 'Ação Comunitária',
-    },
-  ]);
+  const [eventos, setEventos] = useState<EventoInscrito[]>([]);
+
+useEffect(() => {
+  fetch(`${API_URL}/projetos`) // ou o endpoint correspondente no seu backend
+    .then((response) => response.json())
+    .then((data) => {
+      // Ajuste os campos conforme o retorno do seu DTO do Spring Boot
+      setEventos(data);
+    })
+    .catch((error) => console.error('Erro ao buscar agenda:', error));
+}, []);
+
 
   const handleBack = () => {
     if (router.canGoBack()) {
@@ -104,7 +96,7 @@ export default function AgendaVoluntarioScreen() {
 
               <TouchableOpacity
                 style={styles.outlineBtn}
-                onPress={() => router.push('/ong-informacoes')}
+                onPress={() => router.push('/informacoes-ong')}
               >
                 <Text style={styles.outlineBtnText}>VER DETALHES DA ONG</Text>
               </TouchableOpacity>

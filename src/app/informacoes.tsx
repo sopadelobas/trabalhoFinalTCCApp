@@ -14,14 +14,20 @@ import {
   Alert,
 } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-
-import AccountMenu from '@/components/AccountMenu';
+import AccountMenu from '../components/AccountMenu';
 import { API_URL } from '../../api';
 
 export default function InformacoesScreen() {
   const router = useRouter();
+  
+  // Captura os dados passados por parâmetro (ou define valores padrão caso aceda direto)
+  const params = useLocalSearchParams();
+  const nomeUsuario = params.nome ? String(params.nome) : 'Julia Reis';
+  const emailUsuario = params.email ? String(params.email) : 'juliafernandes.reis15@gmail.com';
+  const telefoneUsuario = params.telefone ? String(params.telefone) : '(12) 98226-0033';
+  const cpfUsuario = params.cpf ? String(params.cpf) : '491.696.328-80';
 
   // Estados dos dados do utilizador
   const [profileImage, setProfileImage] = useState<string | null>(null);
@@ -118,7 +124,7 @@ export default function InformacoesScreen() {
             </View>
           </TouchableOpacity>
 
-          <Text style={styles.userName}>Julia Reis</Text>
+          <Text style={styles.userName}>{nomeUsuario}</Text>
           <Text style={styles.userRole}>Login como: Voluntário</Text>
         </View>
       </View>
@@ -127,14 +133,14 @@ export default function InformacoesScreen() {
       <View style={styles.contentContainer}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
           
-          {/* Informações de Contacto */}
+          {/* Informações de Contacto Dinâmicas */}
           <View style={styles.infoList}>
             {/* Email */}
             <View style={styles.infoRow}>
               <View style={styles.iconCircle}>
                 <Feather name="mail" size={18} color="#1A93B4" />
               </View>
-              <Text style={styles.infoText}>XXXXX@gmail.com</Text>
+              <Text style={styles.infoText}>{emailUsuario}</Text>
             </View>
 
             {/* Telefone e Botão Histórico */}
@@ -143,7 +149,7 @@ export default function InformacoesScreen() {
                 <View style={styles.iconCircle}>
                   <Feather name="phone" size={18} color="#1A93B4" />
                 </View>
-                <Text style={styles.infoText}>(xx) XXXXX-XXXX</Text>
+                <Text style={styles.infoText}>{telefoneUsuario}</Text>
               </View>
 
               {/* Botão Histórico conectado com a nova tela */}
@@ -164,7 +170,7 @@ export default function InformacoesScreen() {
               <View style={styles.iconCircle}>
                 <Feather name="file-text" size={18} color="#1A93B4" />
               </View>
-              <Text style={styles.infoText}>XXX.XXX.XXX-XX</Text>
+              <Text style={styles.infoText}>{cpfUsuario}</Text>
             </View>
           </View>
 

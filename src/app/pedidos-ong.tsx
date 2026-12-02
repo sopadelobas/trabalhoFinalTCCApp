@@ -12,8 +12,7 @@ import {
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-
-import AccountMenu from '@/components/AccountMenu';
+import AccountMenu from '../components/AccountMenu';
 import { API_URL } from '../../api';
 
 // Interfaces preparadas para integração com o Backend / API

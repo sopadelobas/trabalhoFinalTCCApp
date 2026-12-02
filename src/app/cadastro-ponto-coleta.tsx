@@ -1,6 +1,9 @@
 // src/app/cadastro-ponto-coleta.tsx
 
-import React, { useState } from 'react';
+import { Feather } from '@expo/vector-icons';
+import * as ImagePicker from 'expo-image-picker';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import {
   Alert,
   Image,
@@ -12,12 +15,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Feather } from '@expo/vector-icons';
-import * as ImagePicker from 'expo-image-picker';
-import { useRouter } from 'expo-router';
-
-import AccountMenu from '@/components/AccountMenu';
-import { API_URL } from '../../api';
+import AccountMenu from '../components/AccountMenu';
 
 export default function CadastroPontoColetaScreen() {
   const router = useRouter();
