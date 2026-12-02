@@ -5,10 +5,6 @@ import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } fr
 import { useMenu } from '../components/context/MenuContext'; // Import do useMenu correto
 import { API_URL } from '../../api';
 
-fetch(`${API_URL}/api/usuarios`)
-  .then(res => res.json())
-  .then(dados => console.log(dados))
-  .catch(err => console.error(err));
 export default function MetaAlcancadaScreen() {
   const router = useRouter();
   const { openMenu } = useMenu(); // Acesso à função de abrir o menu

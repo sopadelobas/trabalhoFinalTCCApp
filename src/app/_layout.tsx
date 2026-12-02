@@ -3,10 +3,7 @@ import { StatusBar } from 'react-native';
 import { MenuProvider } from '../components/context/MenuContext';
 import { API_URL } from '../../api';
 
-fetch(`${API_URL}/api/usuarios`)
-  .then(res => res.json())
-  .then(dados => console.log(dados))
-  .catch(err => console.error(err));
+
 export default function Layout() {
   return (
     <MenuProvider>

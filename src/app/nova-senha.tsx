@@ -4,10 +4,6 @@ import { useState } from 'react';
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { API_URL } from '../../api';
 
-fetch(`${API_URL}/api/usuarios`)
-  .then(res => res.json())
-  .then(dados => console.log(dados))
-  .catch(err => console.error(err));
 export default function NovaSenha() {
   const router = useRouter();
   const [senha, setSenha] = useState('');

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Alert,
   Image,
@@ -10,27 +10,42 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useMenu } from '../components/context/MenuContext';
 import { API_URL } from '../../api';
+import { useMenu } from '../components/context/MenuContext';
 
-fetch(`${API_URL}/api/usuarios`)
-  .then(res => res.json())
-  .then(dados => console.log(dados))
-  .catch(err => console.error(err));
 export default function LoginScreen() {
   const router = useRouter();
   const { setUserType } = useMenu();
 
+  const [usuarios, setUsuarios] = useState([]);
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+
+  // Função para buscar dados da API com o cabeçalho do ngrok
+  async function carregarUsuarios() {
+    try {
+      const resposta = await fetch(`${API_URL}/api/usuarios`, {
+        headers: {
+          'Content-Type': 'application/json',
+          'ngrok-skip-browser-warning': 'true',
+        },
+      });
+      const dados = await resposta.json();
+      setUsuarios(dados);
+      console.log('Usuários carregados:', dados);
+    } catch (err) {
+      console.error('Erro ao carregar usuários:', err);
+    }
+  }
+
+  useEffect(() => {
+    carregarUsuarios();
+  }, []);
 
   // Função para Entrar como Voluntário
   const handleLoginVoluntario = () => {
     if (!email || !senha) {
       Alert.alert('Atenção', 'Por favor, preencha o e-mail e a senha.');
-
-      
-      router.push('/home-v');
       return;
     }
 
@@ -42,7 +57,6 @@ export default function LoginScreen() {
   const handleLoginONG = () => {
     if (!email || !senha) {
       Alert.alert('Atenção', 'Por favor, preencha o e-mail e a senha.');
-      router.push('/home');
       return;
     }
 

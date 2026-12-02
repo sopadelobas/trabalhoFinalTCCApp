@@ -14,10 +14,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { API_URL } from '../../api';
 
-fetch(`${API_URL}/api/usuarios`)
-  .then(res => res.json())
-  .then(dados => console.log(dados))
-  .catch(err => console.error(err));
 interface Mensagem {
   id: string;
   texto: string;

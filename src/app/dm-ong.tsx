@@ -13,10 +13,6 @@ import { useRouter } from 'expo-router';
 import { useMenu } from '../components/context/MenuContext';
 import { API_URL } from '../../api';
 
-fetch(`${API_URL}/api/usuarios`)
-  .then(res => res.json())
-  .then(dados => console.log(dados))
-  .catch(err => console.error(err));
 interface Conversa {
   id: string;
   usuario: string;
