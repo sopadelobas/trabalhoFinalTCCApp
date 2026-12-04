@@ -1,6 +1,8 @@
-
-import { useRouter } from 'expo-router';import { useState } from 'react';
+// src/app/cadastro-ong.tsx
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import {
+  Alert,
   Image,
   SafeAreaView,
   ScrollView,
@@ -21,23 +23,57 @@ export default function CadastroONGScreen() {
     cep: '',
     alvara: '',
     email: '',
-    senha: '',
     descricao: '',
+    senha: '',
   });
 
   const handleChange = (field: string, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
+  const handleCadastrarONG = async () => {
+    console.log("Botão de ONG clicado!");
+
+    if (!form.nome || !form.cnpj || !form.email || !form.senha) {
+        Alert.alert('Atenção', 'Por favor, preencha os campos obrigatórios');
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/api/usuarios`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify(form),
+        });
+
+        // Lê a resposta do servidor (pode ser JSON ou texto)
+        const data = await response.text();
+        
+       if (response.ok) {
+    Alert.alert('Sucesso', 'Cadastro de ONG realizado com sucesso!');
+    router.push('/login'); // Coloque o caminho correto da página de destino
+} else {
+            // Se o back-end recusar (ex: CNPJ duplicado ou erro 400/500)
+            Alert.alert('Erro ao cadastrar', 'Detalhes: ' + data);
+            console.log("Erro retornado pelo servidor:", data);
+        }
+    } catch (error) {
+        console.log('Erro de conexão:', error);
+        Alert.alert('Erro', 'Não foi possível conectar ao servidor.');
+    }
+};
+
   return (
     <SafeAreaView style={styles.container}>
-     <View style={styles.logoContainer}>
-                       <Image
-                         source={require('../../assets/images/UNIONG.png')} // <- Ajustado caminho com ../../
-                         style={styles.imagem}
-                       />
-                       
-                     </View>
+      <View style={styles.logoContainer}>
+        <Image
+          source={require('../../assets/images/UNIONG.png')}
+          style={styles.imagem}
+        />
+      </View>
 
       <View style={styles.card}>
         <ScrollView showsVerticalScrollIndicator={false}>
@@ -63,7 +99,6 @@ export default function CadastroONGScreen() {
             value={form.responsavel}
             onChangeText={(v) => handleChange('responsavel', v)}
           />
-          
           <TextInput
             style={styles.input}
             placeholder="CEP da ONG"
@@ -92,9 +127,8 @@ export default function CadastroONGScreen() {
             style={styles.input}
             placeholder="Descrição"
             placeholderTextColor="#9EA5B1"
-            keyboardType="numeric"
-            value={form.cnpj}
-            onChangeText={(v) => handleChange('cnpj', v)}
+            value={form.descricao}
+            onChangeText={(v) => handleChange('descricao', v)}
           />
           <TextInput
             style={styles.input}
@@ -105,14 +139,15 @@ export default function CadastroONGScreen() {
             onChangeText={(v) => handleChange('senha', v)}
           />
 
-          <TouchableOpacity
-                        style={styles.button}
-                        onPress={() => {router.push('/home')
-                          /* Lógica de Login */
-                        }}
-                      >
-                        <Text style={styles.buttonText}>CADASTRAR</Text>
-                      </TouchableOpacity>
+          <TouchableOpacity 
+    style={[styles.button, { zIndex: 999, elevation: 5 }]} 
+    onPress={() => {
+        console.log("Botão de ONG clicado!");
+        handleCadastrarONG();
+    }}
+>
+    <Text style={styles.buttonText}>CADASTRAR</Text>
+</TouchableOpacity>
         </ScrollView>
       </View>
     </SafeAreaView>
@@ -121,44 +156,10 @@ export default function CadastroONGScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#169BBA' },
-  header: { height: 160, justifyContent: 'center', alignItems: 'center' },
-  logoTitle: { fontSize: 44, fontWeight: 'bold', color: '#FFFFFF' },
-  logoSubtitle: { fontSize: 11, color: '#FFFFFF', letterSpacing: 4 },
-  card: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
-    paddingHorizontal: 28,
-    paddingTop: 28,
-  },
-  logoContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 20,
-  },
-  imagem: {
-    width: 150,
-    height: 150,
-    resizeMode: 'contain',
-  },
-  input: {
-    height: 46,
-    borderWidth: 1,
-    borderColor: '#169BBA',
-    borderRadius: 23,
-    paddingHorizontal: 20,
-    marginBottom: 12,
-    fontSize: 13,
-  },
-  button: {
-    height: 48,
-    backgroundColor: '#169BBA',
-    borderRadius: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 10,
-    marginBottom: 24,
-  },
+  card: { flex: 1, backgroundColor: '#FFFFFF', borderTopLeftRadius: 32, borderTopRightRadius: 32, paddingHorizontal: 28, paddingTop: 28 },
+  logoContainer: { alignItems: 'center', justifyContent: 'center', paddingVertical: 20 },
+  imagem: { width: 150, height: 150, resizeMode: 'contain' },
+  input: { height: 46, borderWidth: 1, borderColor: '#169BBA', borderRadius: 23, paddingHorizontal: 20, marginBottom: 12, fontSize: 13 },
+  button: { height: 48, backgroundColor: '#169BBA', borderRadius: 24, justifyContent: 'center', alignItems: 'center', marginTop: 10, marginBottom: 24 },
   buttonText: { color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' },
 });

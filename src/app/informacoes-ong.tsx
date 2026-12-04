@@ -1,3 +1,4 @@
+// src/app/informacoes-ong.tsx
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -8,7 +9,6 @@ export default function OngInformacoesScreen() {
   const router = useRouter();
   const [menuVisible, setMenuVisible] = useState(false);
 
-  // Dados mockados (no futuro virão da API/Backend)
   const ongData = {
     nome: 'Casa de Cuidados Nossa Senhora',
     cnpj: '00.000.000/0001-00',
@@ -24,7 +24,6 @@ export default function OngInformacoesScreen() {
           <Ionicons name="chevron-back" size={24} color="#FFF" />
         </TouchableOpacity>
         
-        {/* Botão de Perfil/Menu para abrir o AccountMenu */}
         <TouchableOpacity style={styles.profileCircle} onPress={() => setMenuVisible(true)}>
           <Ionicons name="person" size={16} color="#169BBA" />
         </TouchableOpacity>
@@ -64,7 +63,6 @@ export default function OngInformacoesScreen() {
         </View>
       </View>
 
-      {/* Componente AccountMenu integrado para ONG */}
       <AccountMenu 
         visible={menuVisible} 
         onClose={() => setMenuVisible(false)} 
@@ -76,58 +74,16 @@ export default function OngInformacoesScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#169BBA' },
-  topBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingTop: 20,
-  },
+  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingTop: 20 },
   backBtn: { padding: 5 },
-  profileCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#FFF',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  headerTitle: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    marginVertical: 25,
-    lineHeight: 22,
-  },
-  whiteCard: {
-    flex: 1,
-    backgroundColor: '#FFF',
-    borderTopLeftRadius: 35,
-    borderTopRightRadius: 35,
-    paddingHorizontal: 25,
-    paddingTop: 25,
-    justifyContent: 'space-between',
-  },
+  profileCircle: { width: 32, height: 32, borderRadius: 16, backgroundColor: '#FFF', justifyContent: 'center', alignItems: 'center' },
+  headerTitle: { color: '#FFF', fontSize: 16, fontWeight: 'bold', textAlign: 'center', marginVertical: 25, lineHeight: 22 },
+  whiteCard: { flex: 1, backgroundColor: '#FFF', borderTopLeftRadius: 35, borderTopRightRadius: 35, paddingHorizontal: 25, paddingTop: 25, justifyContent: 'space-between' },
   scrollContent: { alignItems: 'center' },
-  infoContainer: {
-    borderWidth: 1.5,
-    borderColor: '#169BBA',
-    borderRadius: 20,
-    width: '100%',
-    padding: 20,
-    alignItems: 'center',
-    marginBottom: 20,
-  },
+  infoContainer: { borderWidth: 1.5, borderColor: '#169BBA', borderRadius: 20, width: '100%', padding: 20, alignItems: 'center', marginBottom: 20 },
   label: { color: '#333', fontSize: 13, fontWeight: 'bold', textAlign: 'center', marginTop: 10 },
   value: { color: '#666', fontSize: 13, textAlign: 'center', marginBottom: 5 },
-  primaryBtn: {
-    backgroundColor: '#169BBA',
-    borderRadius: 15,
-    width: '100%',
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
+  primaryBtn: { backgroundColor: '#169BBA', borderRadius: 15, width: '100%', paddingVertical: 14, alignItems: 'center' },
   primaryBtnText: { color: '#FFF', fontWeight: 'bold', fontSize: 14 },
   footer: { paddingVertical: 15, alignItems: 'center' },
   footerText: { color: '#888', fontSize: 11 },

@@ -1,3 +1,4 @@
+// src/app/cadastro-voluntario.tsx
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -18,16 +19,14 @@ import { API_URL } from '../../api';
 export default function CadastroVoluntarioScreen() {
   const router = useRouter();
 
-  // Estados do formulário
   const [nome, setNome] = useState('');
-  const [cpf, setCpf] = useState(''); // <-- Estado do CPF adicionado
+  const [cpf, setCpf] = useState('');
   const [email, setEmail] = useState('');
   const [telefone, setTelefone] = useState('');
   const [dataNascimento, setDataNascimento] = useState('');
   const [senha, setSenha] = useState('');
   const [confirmarSenha, setConfirmarSenha] = useState('');
 
-  // Função para navegar de volta com segurança
   const handleBack = () => {
     if (router.canGoBack()) {
       router.back();
@@ -36,14 +35,13 @@ export default function CadastroVoluntarioScreen() {
     }
   };
 
-  // Função para calcular e validar maioridade (+18)
   const validarMaioridade = (dataString: string): boolean => {
     let partes: string[] = [];
 
     if (dataString.includes('/')) {
-      partes = dataString.split('/').reverse(); // DD/MM/AAAA -> [AAAA, MM, DD]
+      partes = dataString.split('/').reverse();
     } else if (dataString.includes('-')) {
-      partes = dataString.split('-'); // AAAA-MM-DD
+      partes = dataString.split('-');
     } else {
       return false;
     }
@@ -63,7 +61,6 @@ export default function CadastroVoluntarioScreen() {
     return idade >= 18;
   };
 
-  // Processo de submissão do cadastro integrado com o Back-end
   const handleCadastrar = async () => {
     if (!nome || !cpf || !email || !telefone || !senha || !confirmarSenha || !dataNascimento) {
       Alert.alert('Atenção', 'Por favor, preencha todos os campos obrigatórios!');
@@ -91,14 +88,12 @@ export default function CadastroVoluntarioScreen() {
 
       const dadosEnvio = {
         nome,
-        cpf, // <-- CPF incluído no envio para o Back-end
+        cpf,
         email,
         telefone,
         dataNascimento: dataFormatada,
         senha,
       };
-
-      console.log("Enviando para a API:", `${API_URL}/api/usuarios`, dadosEnvio);
 
       const response = await fetch(`${API_URL}/api/usuarios`, {
         method: 'POST',
@@ -110,8 +105,6 @@ export default function CadastroVoluntarioScreen() {
       });
 
       const respostaTexto = await response.text();
-      console.log("Status HTTP:", response.status);
-      console.log("Resposta bruta do servidor:", respostaTexto);
 
       if (response.ok) {
         Alert.alert('Sucesso', 'Cadastro realizado com sucesso!');
@@ -120,7 +113,6 @@ export default function CadastroVoluntarioScreen() {
         Alert.alert('Erro no Servidor', `O servidor rejeitou (${response.status}): ${respostaTexto}`);
       }
     } catch (error: any) {
-      console.error("Erro capturado no catch:", error);
       Alert.alert('Erro de Conexão', 'Não foi possível conectar ao back-end.');
     }
   };
@@ -131,25 +123,21 @@ export default function CadastroVoluntarioScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}
       >
-        {/* TopBar */}
         <View style={styles.topBar}>
           <TouchableOpacity style={styles.backBtn} onPress={handleBack}>
             <Ionicons name="chevron-back" size={24} color="#FFF" />
           </TouchableOpacity>
         </View>
 
-        {/* Cabeçalho */}
         <View style={styles.headerContainer}>
           <Text style={styles.headerTitle}>CADASTRO DE VOLUNTÁRIO</Text>
         </View>
 
-        {/* Card Branco com Formulário */}
         <View style={styles.whiteCard}>
           <ScrollView
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.scrollContent}
           >
-            {/* Nome Completo */}
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Nome Completo *</Text>
               <TextInput
@@ -161,7 +149,6 @@ export default function CadastroVoluntarioScreen() {
               />
             </View>
 
-            {/* CPF */}
             <View style={styles.inputGroup}>
               <Text style={styles.label}>CPF *</Text>
               <TextInput
@@ -175,7 +162,6 @@ export default function CadastroVoluntarioScreen() {
               />
             </View>
 
-            {/* E-mail */}
             <View style={styles.inputGroup}>
               <Text style={styles.label}>E-mail *</Text>
               <TextInput
@@ -189,7 +175,6 @@ export default function CadastroVoluntarioScreen() {
               />
             </View>
 
-            {/* Telefone */}
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Telefone / WhatsApp *</Text>
               <TextInput
@@ -202,7 +187,6 @@ export default function CadastroVoluntarioScreen() {
               />
             </View>
 
-            {/* Data de Nascimento com Trava +18 */}
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Data de Nascimento * (Mínimo 18 anos)</Text>
               <View style={styles.dateInputContainer}>
@@ -210,7 +194,7 @@ export default function CadastroVoluntarioScreen() {
                   <input
                     type="date"
                     value={dataNascimento}
-                    onChange={(e) => setDataNascimento(e.target.value)}
+                    onChange={(e: any) => setDataNascimento(e.target.value)}
                     style={{
                       width: '100%',
                       border: 'none',
@@ -218,7 +202,6 @@ export default function CadastroVoluntarioScreen() {
                       fontSize: '14px',
                       color: '#333',
                       backgroundColor: 'transparent',
-                      fontFamily: 'inherit',
                     }}
                   />
                 ) : (
@@ -236,7 +219,6 @@ export default function CadastroVoluntarioScreen() {
               </View>
             </View>
 
-            {/* Senha */}
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Senha *</Text>
               <TextInput
@@ -249,7 +231,6 @@ export default function CadastroVoluntarioScreen() {
               />
             </View>
 
-            {/* Confirmar Senha */}
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Confirmar Senha *</Text>
               <TextInput
@@ -262,21 +243,11 @@ export default function CadastroVoluntarioScreen() {
               />
             </View>
 
-            {/* Botão de Concluir Cadastro Oficial */}
-            <TouchableOpacity 
-              style={styles.button} 
-              onPress={(e) => {
-                if (Platform.OS === 'web' && e && 'preventDefault' in e) {
-                  e.preventDefault();
-                }
-                handleCadastrar();
-              }}
-            >
+            <TouchableOpacity style={styles.button} onPress={handleCadastrar}>
               <Text style={styles.btnSalvarText}>FINALIZAR CADASTRO</Text>
             </TouchableOpacity>
           </ScrollView>
 
-          {/* Rodapé */}
           <View style={styles.footer}>
             <Text style={styles.footerText}>Todos os direitos reservados ©</Text>
           </View>
@@ -287,100 +258,20 @@ export default function CadastroVoluntarioScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#169BBA',
-    alignItems: 'stretch',
-  },
-  topBar: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 10,
-  },
-  backBtn: {
-    padding: 5,
-  },
-  button: {
-    height: 48,
-    backgroundColor: '#169BBA',
-    borderRadius: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 10,
-    marginBottom: 24,
-  },
-  headerContainer: {
-    alignItems: 'center',
-    marginVertical: 10,
-    gap: 8,
-  },
-  headerTitle: {
-    color: '#FFF',
-    fontSize: 20,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  whiteCard: {
-    flex: 1,
-    backgroundColor: '#FFF',
-    borderTopLeftRadius: 35,
-    borderTopRightRadius: 35,
-    paddingHorizontal: 25,
-    paddingTop: 30,
-    justifyContent: 'space-between',
-  },
-  scrollContent: {
-    paddingBottom: 20,
-    gap: 16,
-  },
-  inputGroup: {
-    width: '100%',
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#169BBA',
-    marginBottom: 6,
-  },
-  input: {
-    borderWidth: 1.5,
-    borderColor: '#169BBA',
-    borderRadius: 15,
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-    fontSize: 14,
-    color: '#333',
-  },
-  dateInputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderWidth: 1.5,
-    borderColor: '#169BBA',
-    borderRadius: 15,
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-  },
-  dateInputText: {
-    flex: 1,
-    fontSize: 14,
-    color: '#333',
-  },
-  btnSalvarText: {
-    color: '#FFF',
-    fontWeight: 'bold',
-    fontSize: 14,
-  },
-  footer: {
-    paddingVertical: 15,
-    alignItems: 'center',
-  },
-  footerText: {
-    color: '#888',
-    fontSize: 11,
-  },
+  container: { flex: 1, backgroundColor: '#169BBA', alignItems: 'stretch' },
+  topBar: { width: '100%', flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', paddingHorizontal: 20, paddingTop: 20, paddingBottom: 10 },
+  backBtn: { padding: 5 },
+  button: { height: 48, backgroundColor: '#169BBA', borderRadius: 24, justifyContent: 'center', alignItems: 'center', marginTop: 10, marginBottom: 24 },
+  headerContainer: { alignItems: 'center', marginVertical: 10, gap: 8 },
+  headerTitle: { color: '#FFF', fontSize: 20, fontWeight: 'bold', textAlign: 'center' },
+  whiteCard: { flex: 1, backgroundColor: '#FFF', borderTopLeftRadius: 35, borderTopRightRadius: 35, paddingHorizontal: 25, paddingTop: 30, justifyContent: 'space-between' },
+  scrollContent: { paddingBottom: 20, gap: 16 },
+  inputGroup: { width: '100%' },
+  label: { fontSize: 14, fontWeight: 'bold', color: '#169BBA', marginBottom: 6 },
+  input: { borderWidth: 1.5, borderColor: '#169BBA', borderRadius: 15, paddingHorizontal: 15, paddingVertical: 12, fontSize: 14, color: '#333' },
+  dateInputContainer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderWidth: 1.5, borderColor: '#169BBA', borderRadius: 15, paddingHorizontal: 15, paddingVertical: 12 },
+  dateInputText: { flex: 1, fontSize: 14, color: '#333' },
+  btnSalvarText: { color: '#FFF', fontWeight: 'bold', fontSize: 14 },
+  footer: { paddingVertical: 15, alignItems: 'center' },
+  footerText: { color: '#888', fontSize: 11 },
 });
